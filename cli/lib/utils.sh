@@ -99,6 +99,19 @@ ${settings_block}
 EOF
 }
 
+write_package_file() {
+	local workspace_name=${workspace_file%.code-workspace}
+	workspace_name=${workspace_name,,}
+	workspace_name=${workspace_name// /-}
+
+	cat <<EOF >package.json
+{
+    "name": "${workspace_name}",
+    "private": true
+}
+EOF
+}
+
 write_agents_file() {
 	local workspace_name=${workspace_file%.code-workspace}
 
@@ -117,6 +130,7 @@ Rather than relying on pre-built published npm packages, projects in this worksp
 ${workspace_name}/
 ├── ${workspace_file}  # VS Code multi-root workspace config
 ├── AGENTS.md          # This guide
+├── package.json       # Minimal manifest so root-level tooling (e.g. the oxc VS Code extension) works
 ├── TODOs.md           # Symlink to the main project's TODO list (Nextcloud notes)
 ├── Plans/             # Symlink to the main project's plans folder (Nextcloud notes)
 └── <project>/         # One folder per repository listed in the workspace file
