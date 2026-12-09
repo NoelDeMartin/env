@@ -4,7 +4,9 @@ set -e
 echo "Disabling defaults..."
 
 omarchy plugin disable omarchy.elsewhen
-omarchy dock visibility off
+if omarchy dock --help 2>&1 | grep -q visibility; then
+	omarchy dock visibility off
+fi
 omarchy pkg drop hype aether
 omarchy-remove-dictation-superwhisper
 
