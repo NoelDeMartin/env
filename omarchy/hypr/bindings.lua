@@ -7,6 +7,7 @@ hl.unbind("SUPER + SHIFT + B") -- was: browser
 hl.unbind("SUPER + SHIFT + F") -- was: file manager
 hl.unbind("SUPER + RETURN") -- was: terminal
 hl.unbind("SUPER + Q") -- was: quit
+hl.unbind("SUPER + L") -- was: cycle workspace layout
 
 -- Navigation
 o.bind("CTRL + SHIFT + SPACE", "Launch apps", "omarchy-menu toggle apps")
@@ -41,3 +42,6 @@ o.bind("SUPER + E", "Emoji picker", "omarchy-shell shell toggle omarchy.emojis")
 -- Screenshots
 o.rebind("PRINT", "Screenshot", "omasnap")
 o.rebind("SUPER + CTRL + ALT + C", "Screenshot", "omasnap")
+
+-- System
+o.bind("SUPER + L", "Lock system", "omarchy-system-lock")
