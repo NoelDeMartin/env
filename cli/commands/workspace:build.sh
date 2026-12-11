@@ -10,7 +10,7 @@ usage() {
 	cat <<EOF
 Usage: $cli_name workspace:build
 
-Run "vpr build" in every project listed in the workspace file in the current
+Run "vpr --cache build" in every project listed in the workspace file in the current
 directory.
 EOF
 	exit "${1:-1}"
@@ -49,7 +49,7 @@ for path in "${workspace_paths[@]}"; do
 	info "📦 Building ${path}..."
 	(
 		cd -- "$path" || exit
-		vpr build || die "Failed to build ${path}."
+		vpr --cache build || die "Failed to build ${path}."
 	)
 done
 
