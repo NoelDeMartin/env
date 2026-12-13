@@ -5,6 +5,7 @@ echo "Installing overrides..."
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_HYPR_DIR="$SCRIPT_DIR/../hypr"
+REPO_HOOKS_DIR="$SCRIPT_DIR/../hooks"
 LOCAL_ENV_FILE="$SCRIPT_DIR/../local/.env"
 UWSM_CONFIG="$HOME/.config/uwsm/env.d/99-overrides"
 LEGACY_UWSM_CONFIG="$HOME/.config/uwsm/default"
@@ -151,5 +152,16 @@ xdg-mime default org.gnome.Loupe.desktop \
 	image/heic \
 	image/jxl \
 	image/svg+xml
+
+if [ -d "$REPO_HOOKS_DIR" ] && command -v omarchy >/dev/null 2>&1; then
+	for hook_dir in "$REPO_HOOKS_DIR"/*.d; do
+		[ -d "$hook_dir" ] || continue
+		hook_type="$(basename "$hook_dir" .d)"
+		for hook_file in "$hook_dir"/*; do
+			[ -f "$hook_file" ] || continue
+			omarchy hook install "$hook_type" "$hook_file"
+		done
+	done
+fi
 
 echo "Overrides were installed!"
